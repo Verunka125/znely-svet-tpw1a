@@ -1,0 +1,12 @@
+---
+interface Props {
+  label: string;
+  variant?: 'default' | 'accent';
+}
+
+const { label, variant = 'default' } = Astro.props;
+---
+
+<span class:list={['badge', variant === 'accent' && 'badge--accent']}>
+  {label}
+</span>

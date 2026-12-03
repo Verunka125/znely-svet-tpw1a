@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sections = [
+  {
+    id: 'hornboestel-sachs',
+    category: 'Hudební nauka',
+    era: 'Základní třídění',
+    title: 'Jak se dělí hudební nástroje',
+    summary:
+      'Klasické dělení na strunné, dechové a bicí nástroje navazuje na akustický princip vzniku tónu – kmitání struny, vzduchového sloupce nebo blány a korpusu.',
+    tag: 'Klasifikace'
+  },
+  {
+    id: 'ladeni-a-akustika',
+    category: 'Akustika a teorie',
+    era: 'Harmonický základ',
+    title: 'Výška tónu, harmonické řady a ladění',
+    summary:
+      'Každý tón má svou základní frekvenci a řadu vyšších harmonických tónů, které určují zabarvení (barvu tónu) každého nástroje i při stejném tónu.',
+    tag: 'Akustika'
+  },
+  {
+    id: 'vyvoj-nastroju',
+    category: 'Historie hudby',
+    era: 'Od lidové tradice po orchestr',
+    title: 'Od jednoduchých nástrojů ke koncertnímu sálu',
+    summary:
+      'Vývoj nástrojů formovaly požadavky na větší dynamiku, čistší ladění a širší rozsah – od komorní a lidové hudby až po symfonický orchestr a moderní žánry.',
+    tag: 'Historie'
+  }
+];
+---
+
+<BaseLayout
+  title="ZnělýSvět.cz – Teorie a historie hudebních nástrojů"
+  description="Přehled základů akustiky, dělení nástrojů a vývoje hudební tradice pro katalog ZnělýSvět.cz."
+>
+  <section class="hero" aria-labelledby="theory-hero-title">
+    <div class="container">
+      <h1 class="hero__title" id="theory-hero-title">Teorie a historie</h1>
+      <p class="hero__lead">
+        Stručný úvod do dělení hudebních nástrojů, vzniku tónu a historických souvislostí, které doplňují hlavní katalog.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="theory-topics-title">
+    <div class="container">
+      <h2 class="section__title" id="theory-topics-title">Klíčová témata</h2>
+      <div class="grid">
+        {sections.map((item) => (
+          <article class="card" aria-labelledby={item.id}>
+            <div class="card__meta">
+              <span>{item.category}</span>
+              <span>{item.era}</span>
+            </div>
+            <h3 class="card__title" id={item.id}>
+              {item.title}
+            </h3>
+            <p class="card__text">
+              {item.summary}
+            </p>
+            <span class="badge">{item.tag}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

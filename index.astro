@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import InstrumentCard from '../components/InstrumentCard.astro';
+import instruments from '../data/instruments.json';
+---
+
+<BaseLayout
+  title="ZnělýSvět.cz – Katalog hudebních nástrojů"
+  description="Přehled šesti základních hudebních nástrojů, jejich zařazení a obtížnosti."
+>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="container">
+      <h1 class="hero__title" id="hero-title">Katalog hudebních nástrojů</h1>
+      <p class="hero__lead">
+        Objevte svět akustických i rytmických nástrojů – od smyčců a kláves až po bicí a dechy.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="catalog-title">
+    <div class="container">
+      <h2 class="section__title" id="catalog-title">Přehled nástrojů</h2>
+      <div class="grid">
+        {instruments.map((instrument) => (
+          <InstrumentCard instrument={instrument} />
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

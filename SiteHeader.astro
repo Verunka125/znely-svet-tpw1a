@@ -1,0 +1,93 @@
+---
+interface NavItem {
+  label: string;
+  href: string;
+}
+
+interface Props {
+  brandName?: string;
+  currentPath: string;
+  navItems?: NavItem[];
+}
+
+const {
+  brandName = 'ZnělýSvět.cz',
+  currentPath,
+  navItems = [
+    { label: 'Katalog', href: '/' },
+    { label: 'Teorie a historie', href: '/teorie' }
+  ]
+} = Astro.props;
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="brand" href="/">
+      {brandName}
+    </a>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="primary-nav"
+      aria-label="Přepnout navigaci"
+      data-nav-toggle
+    >
+      <span class="nav-toggle__bars" aria-hidden="true"></span>
+      <span class="nav-toggle__label">Menu</span>
+    </button>
+
+    <nav class="nav" id="primary-nav" aria-label="Hlavní navigace" data-nav>
+      <ul class="nav__list">
+        {navItems.map((item) => {
+          const isActive =
+            item.href === '/'
+              ? currentPath === '/'
+              : currentPath.startsWith(item.href);
+
+          return (
+            <li class="nav__item">
+              <a
+                class:list={['nav__link', isActive && 'nav__link--active']}
+                href={item.href}
+                aria-current={isActive ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector('[data-nav-toggle]');
+  const nav = document.querySelector('[data-nav]');
+
+  if (toggle instanceof HTMLButtonElement && nav instanceof HTMLElement) {
+    const closeMenu = () => {
+      toggle.setAttribute('aria-expanded', 'false');
+      nav.classList.remove('nav--open');
+    };
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('nav--open', !expanded);
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        closeMenu();
+        toggle.focus();
+      }
+    });
+  }
+</script>

@@ -1,0 +1,17 @@
+---
+const { instrument } = Astro.props;
+---
+
+<article class="card" aria-labelledby={`instrument-${instrument.id}`}>
+  <div class="card__meta">
+    <span>{instrument.category}</span>
+    <span>{instrument.difficulty}</span>
+  </div>
+  <h3 class="card__title" id={`instrument-${instrument.id}`}>
+    {instrument.title}
+  </h3>
+  <p class="card__text">
+    {instrument.description}
+  </p>
+  <span class="badge">{instrument.tag}</span>
+</article>

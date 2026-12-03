@@ -1,0 +1,40 @@
+---
+import CategoryBadge from './CategoryBadge.astro';
+
+export interface TheoryTopic {
+  id: string;
+  category: string;
+  era: string;
+  title: string;
+  summary: string;
+  tag: string;
+}
+
+interface Props {
+  topic: TheoryTopic;
+  featured?: boolean;
+}
+
+const { topic, featured = false } = Astro.props;
+---
+
+<div class="card-wrapper">
+  <article
+    class:list={['card', featured && 'card--featured']}
+    aria-labelledby={topic.id}
+  >
+    <div class="card__meta">
+      <span>{topic.category}</span>
+      <span>{topic.era}</span>
+    </div>
+    <h3 class="card__title" id={topic.id}>
+      {topic.title}
+    </h3>
+    <p class="card__text">
+      {topic.summary}
+    </p>
+    <div class="card__footer">
+      <CategoryBadge label={topic.tag} variant={featured ? 'accent' : 'default'} />
+    </div>
+  </article>
+</div>

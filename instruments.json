@@ -1,0 +1,50 @@
+[
+  {
+    "id": "housle",
+    "title": "Housle",
+    "category": "Strunné smyčcové",
+    "difficulty": "Pokročilý",
+    "description": "Nejmenší z rodiny smyčcových nástrojů. Mají čtyři struny a tón vzniká třením smyčce. Jsou pilířem symfonických orchestrů i lidové hudby.",
+    "tag": "Klasika"
+  },
+  {
+    "id": "klavir",
+    "title": "Klavír",
+    "category": "Strunné klávesové",
+    "difficulty": "Začátečník až pokročilý",
+    "description": "Akustický klávesový nástroj tvořící zvuk úderem plstěných kladívek do strun. Nabízí rozsah 88 kláves a bohaté dynamické možnosti.",
+    "tag": "Všestrannost"
+  },
+  {
+    "id": "akusticka-kytara",
+    "title": "Akustická kytara",
+    "category": "Strunné drnkací",
+    "difficulty": "Začátečník",
+    "description": "Oblíbený nástroj s dutým ozvučným tělem a šesti strunami. Zvuk vzniká rozechvěním strun prsty nebo trsátkem.",
+    "tag": "Folk & Pop"
+  },
+  {
+    "id": "pricna-fletna",
+    "title": "Příčná flétna",
+    "category": "Dechové dřevěné",
+    "difficulty": "Mírně pokročilý",
+    "description": "Dřevěný dechový nástroj (dnes vyráběný z kovu) s jasným a jemným tónem. Hráč fouká vzduch na hranu labiálního otvoru.",
+    "tag": "Orchestr"
+  },
+  {
+    "id": "bici-souprava",
+    "title": "Bicí souprava",
+    "category": "Rytmické",
+    "difficulty": "Začátečník",
+    "description": "Sestava bubnů a činelů tvořící rytmické srdce kapely. Udává tempo a energii v rockové, jazzové i popové hudbě.",
+    "tag": "Rytmika"
+  },
+  {
+    "id": "violoncello",
+    "title": "Violoncello",
+    "category": "Strunné smyčcové",
+    "difficulty": "Pokročilý",
+    "description": "Smyčcový nástroj s hlubokým, vřelým tónem a širokým rozsahem. Při hře se drží mezi koleny a opírá o zem bodcem.",
+    "tag": "Klasika"
+  }
+]

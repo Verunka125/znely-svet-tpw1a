@@ -1,0 +1,20 @@
+---
+interface Props {
+  note?: string;
+  year?: number;
+}
+
+const {
+  note = 'Statický katalog hudebních nástrojů (TPW1A, Astro SSG)',
+  year = 2026
+} = Astro.props;
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <p class="site-footer__text">
+      © {year} ZnělýSvět.cz · {note}
+    </p>
+    <a class="site-footer__link" href="#top">Zpět nahoru</a>
+  </div>
+</footer>
